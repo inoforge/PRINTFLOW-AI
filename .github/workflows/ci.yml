@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Restore and test .NET
+        run: |
+          dotnet restore PrintFlowAI.slnx
+          dotnet test PrintFlowAI.slnx --no-restore
+      - name: Build frontend
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run lint
+          npm run build

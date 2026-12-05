@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/api/">
+    <Project Path="apps/api/PrintFlow.Api.csproj" />
+  </Folder>
+  <Folder Name="/apps/print-agent/">
+    <Project Path="apps/print-agent/PrintFlow.PrintAgent.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/unit/">
+    <Project Path="tests/unit/PrintFlow.Api.Tests.csproj" />
+  </Folder>
+</Solution>
